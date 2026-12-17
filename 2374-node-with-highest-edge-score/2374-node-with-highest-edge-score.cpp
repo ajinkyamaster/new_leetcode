@@ -5,15 +5,8 @@ public:
         int n = edges.size();
         vector<long long> indegree(n, 0);
 
-        vector<vector<int>> adj(n);
         for(int i=0;i<n;i++){
-            adj[i].push_back(edges[i]);
-        }
-
-        for(int i=0;i<n;i++){
-            for(auto neigh: adj[i]){
-                indegree[neigh]+= i;
-            }
+            indegree[edges[i]]+=i;
         }
 
         long long maxi = -1;
